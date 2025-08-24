@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jexactyl Ubuntu VPS Setup Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B0000;
+            --primary-light: #a52a2a;
+            --secondary: #6c757d;
+            --success: #198754;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --dark: #1a0000;
+            --darker: #0d0000;
+            --light: #f8f9fa;
+            --background: #220000;
+            --card-bg: #2a0000;
+            --text: #ffebeb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(120deg, var(--darker), var(--primary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #ff6b6b;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), #220000;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #ffb3b3;
+            font-size: 18px;
+        }
+        
+        /* Categories */
+        .categories {
+            background-color: var(--darker);
+            padding: 60px 0;
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .category-tab {
+            padding: 12px 25px;
+            background: var(--card-bg);
+            margin: 0 10px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--primary);
+        }
+        
+        .category-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .category-tab:hover {
+            background: var(--primary-light);
+        }
+        
+        .category-content {
+            display: none;
+        }
+        
+        .category-content.active {
+            display: block;
+        }
+        
+        /* Features */
+        .features {
+            background-color: var(--background);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #ffb3b3;
+        }
+        
+        /* Installation Guide */
+        .guide-steps {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 40px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--primary);
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 80px;
+        }
+        
+        .step-content {
+            padding: 25px;
+        }
+        
+        .step-content h3 {
+            margin-bottom: 10px;
+            font-size: 22px;
+            color: #ffb3b3;
+        }
+        
+        code {
+            background: var(--darker);
+            color: #ffb3b3;
+            padding: 15px;
+            border-radius: 5px;
+            display: block;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 4px solid var(--primary);
+        }
+        
+        /* Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chatbot-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-light);
+        }
+        
+        .chatbot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--primary);
+        }
+        
+        .chatbot-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+        
+        .bot-message {
+            background: var(--darker);
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid var(--primary);
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            outline: none;
+            background: var(--darker);
+            color: var(--text);
+        }
+        
+        .chatbot-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 0 20px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker);
+            color: white;
+            padding: 50px 0 20px;
+            border-top: 1px solid var(--primary);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: #ffb3b3;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ffb3b3;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            margin-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                min-width: 100%;
+                padding: 10px;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                right: -20px;
+            }
+            
+            .category-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-tab {
+                margin-bottom: 10px;
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-server"></i>
+                    <span>Jexactyl Installation Guide</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Guides</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#support">Support</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Jexactyl Ubuntu VPS Setup</h1>
+                <p>Complete guide for installing Jexactyl on your Ubuntu server with AI assistance</p>
+                <a href="#categories" class="btn">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Installation Categories</h2>
+                <p>Select a category to view detailed installation instructions</p>
+            </div>
+            
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="prerequisites">Prerequisites</div>
+                <div class="category-tab" data-category="panel">Jexactyl Panel</div>
+                <div class="category-tab" data-category="node">Node Setup</div>
+                <div class="category-tab" data-category="database">Database</div>
+                <div class="category-tab" data-category="webserver">Web Server</div>
+            </div>
+            
+            <div class="category-content active" id="prerequisites-content">
+                <h3>System Prerequisites</h3>
+                <p>Before installing Jexactyl, ensure your Ubuntu server meets these requirements:</p>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Update System</h3>
+                        <code>sudo apt update && sudo apt upgrade -y</code>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Install Required Packages</h3>
+                        <code>sudo apt install -y curl git zip unzip tar<br>
+                        sudo apt install -y software-properties-common</code>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Add PHP Repository</h3>
+                        <code>sudo add-apt-repository -y ppa:ondrej/php<br>
+                        sudo apt update</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-content" id="panel-content">
+                <h3>Jexactyl Panel Installation</h3>
+                <p>Follow these steps to install the Jexactyl panel:</p>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Download Jexactyl</h3>
+                        <code>cd /var/www<br>
+                        sudo curl -Lo jexactyl.tar.gz https://github.com/jexactyl/jexactyl/releases/latest/download/jexactyl.tar.gz<br>
+                        sudo tar -xzvf jexactyl.tar.gz<br>
+                        sudo chmod -R 755 jexactyl<br>
+                        sudo chown -R www-data:www-data jexactyl</code>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Install Dependencies</h3>
+                        <code>cd jexactyl<br>
+                        composer install --no-dev --optimize-autoloader</code>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Environment Setup</h3>
+                        <code>cp .env.example .env<br>
+                        php artisan key:generate --force<br>
+                        php artisan p:environment:setup</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-content" id="node-content">
+                <h3>Node Setup</h3>
+                <p>Configure your node to work with Jexactyl:</p>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Install Docker</h3>
+                        <code>curl -sSL https://get.docker.com/ | sh<br>
+                        systemctl enable docker<br>
+                        systemctl start docker</code>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Configure Node</h3>
+                        <code>php artisan p:node:configuration</code>
+                        <p>Follow the interactive prompts to set up your node.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-content" id="database-content">
+                <h3>Database Setup</h3>
+                <p>Configure MySQL/MariaDB for Jexactyl:</p>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Install MySQL</h3>
+                        <code>sudo apt install -y mysql-server<br>
+                        sudo mysql_secure_installation</code>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Create Database</h3>
+                        <code>sudo mysql -e "CREATE DATABASE jexactyl;"<br>
+                        sudo mysql -e "CREATE USER 'jexactyl'@'127.0.0.1' IDENTIFIED BY 'your_password_here';"<br>
+                        sudo mysql -e "GRANT ALL PRIVILEGES ON jexactyl.* TO 'jexactyl'@'127.0.0.1' WITH GRANT OPTION;"<br>
+                        sudo mysql -e "FLUSH PRIVILEGES;"</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-content" id="webserver-content">
+                <h3>Web Server Configuration</h3>
+                <p>Set up Nginx to serve your Jexactyl panel:</p>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Install Nginx</h3>
+                        <code>sudo apt install -y nginx</code>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Create Nginx Configuration</h3>
+                        <code>sudo nano /etc/nginx/sites-available/jexactyl.conf</code>
+                        <p>Add the following configuration:</p>
+                        <code>server {<br>
+    listen 80;<br>
+    server_name your.domain.com;<br>
+    root /var/www/jexactyl/public;<br>
+    <br>
+    index index.php index.html index.htm;<br>
+    <br>
+    location / {<br>
+        try_files $uri $uri/ /index.php?$query_string;<br>
+    }<br>
+    <br>
+    location ~ \.php$ {<br>
+        include snippets/fastcgi-php.conf;<br>
+        fastcgi_pass unix:/var/run/php/php8.1-fpm.sock;<br>
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;<br>
+    }<br>
+}</code>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Enable Site</h3>
+                        <code>sudo ln -s /etc/nginx/sites-available/jexactyl.conf /etc/nginx/sites-enabled/<br>
+                        sudo nginx -t<br>
+                        sudo systemctl restart nginx</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Jexactyl</h2>
+                <p>Powerful features for game server management</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Fast Installation</h3>
+                    <p>Get your game server panel up and running in minutes with our streamlined process</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Modern Stack</h3>
+                    <p>Built on modern technologies including PHP 8.1, React.js, and Docker</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure</h3>
+                    <p>Enterprise-grade security features to protect your servers and data</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-btn" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>Jexactyl Assistant</h3>
+                <span id="chatbotClose"><i class="fas fa-times"></i></span>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    Hello! I'm your Jexactyl installation assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="userInput" placeholder="Type your question here...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="support">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About This Guide</h3>
+                    <p>This guide provides step-by-step instructions for installing Jexactyl on Ubuntu servers.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Guides</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://jexactyl.com">Official Jexactyl Website</a></li>
+                        <li><a href="https://github.com/jexactyl/jexactyl">GitHub Repository</a></li>
+                        <li><a href="https://docs.jexactyl.com">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Jexactyl Installation Guide. This is a community resource.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Category tabs functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const categoryContents = document.querySelectorAll('.category-content');
+            
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    categoryContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    // Show corresponding content
+                    const category = tab.getAttribute('data-category');
+                    document.getElementById(`${category}-content`).classList.add('active');
+                });
+            });
+            
+            // Chatbot functionality
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            const chatbotClose = document.getElementById('chatbotClose');
+            const userInput = document.getElementById('userInput');
+            const sendMessage = document.getElementById('sendMessage');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+            
+            // Toggle chatbot window
+            chatbotToggle.addEventListener('click', function() {
+                chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Close chatbot window
+            chatbotClose.addEventListener('click', function() {
+                chatbotWindow.style.display = 'none';
+            });
+            
+            // Send message function
+            function sendUserMessage() {
+                const message = userInput.value.trim();
+                if (message === '') return;
+                
+                // Add user message
+                addMessage(message, 'user');
+                userInput.value = '';
+                
+                // Generate bot response after a short delay
+                setTimeout(() => {
+                    generateBotResponse(message);
+                }, 500);
+            }
+            
+            // Send message on button click
+            sendMessage.addEventListener('click', sendUserMessage);
+            
+            // Send message on Enter key
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendUserMessage();
+                }
+            });
+            
+            // Add message to chat
+            function addMessage(text, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(type === 'user' ? 'user-message' : 'bot-message');
+                messageDiv.textContent = text;
+                chatbotMessages.appendChild(messageDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            
+            // Generate bot response
+            function generateBotResponse(userMessage) {
+                let response = '';
+                userMessage = userMessage.toLowerCase();
+                
+                if (userMessage.includes('hello') || userMessage.includes('hi') || userMessage.includes('hey')) {
+                    response = 'Hello! How can I assist you with your Jexactyl installation today?';
+                } else if (userMessage.includes('ubuntu') || userMessage.includes('version')) {
+                    response = 'Jexactyl works best with Ubuntu 20.04 or 22.04. Make sure your system is updated before installation.';
+                } else if (userMessage.includes('php') || userMessage.includes('install php')) {
+                    response = 'You can install PHP 8.1 using: sudo apt install php8.1 php8.1-{common,cli,gd,mysql,mbstring,bcmath,xml,fpm,curl,zip}';
+                } else if (userMessage.includes('database') || userMessage.includes('mysql')) {
+                    response = 'For database setup, install MySQL and create a database and user with proper privileges.';
+                } else if (userMessage.includes('error') || userMessage.includes('issue') || userMessage.includes('problem')) {
+                    response = 'I\'m sorry you\'re experiencing issues. Could you please provide more details about the error you\'re encountering?';
+                } else if (userMessage.includes('thank')) {
+                    response = 'You\'re welcome! Is there anything else you need help with?';
+                } else {
+                    response = 'I\'m here to help with Jexactyl installation. You can ask me about requirements, PHP setup, database configuration, or any issues you\'re facing.';
+                }
+                
+                addMessage(response, 'bot');
+            }
+        });
+    </script>
+</body>
+</html>
